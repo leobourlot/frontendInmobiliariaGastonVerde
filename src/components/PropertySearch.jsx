@@ -1,12 +1,46 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import PropertyFilters from '@/components/PropertyFilters';
 import PropertyCard from '@/components/PropertyCard';
 import { properties } from '@/data/properties';
+import { useState, useEffect } from 'react';
+import { propertyAPI } from '@/services/api';
 
 function PropertySearch({ filters }) {
   const [localFilters, setLocalFilters] = useState(filters);
+  const [properties, setProperties] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    loadProperties();
+  }, [localFilters]);
+
+  const loadProperties = async () => {
+    setIsLoading(true);
+    try {
+      const data = await propertyAPI.getAll({
+        transactionType: localFilters.transactionType,
+        type: localFilters.propertyType,
+      });
+      
+      setProperties(data);
+    } catch (error) {
+      console.error('Error loading properties:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <section id="properties-section" className="py-16 bg-neutral-200">
+        <div className="container mx-auto px-4 text-center">
+          <p>Cargando propiedades...</p>
+        </div>
+      </section>
+    );
+  }
 
   const filteredProperties = properties.filter(property => {
     const matchesTransaction = localFilters.transactionType === 'all' ||

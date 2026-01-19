@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Home, TrendingUp, Key, CheckCircle, ArrowRight, User, Mail, Phone, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
+import { contactAPI } from '@/services/api';
+
 
 function AdvisorySection() {
     const { toast } = useToast();
@@ -16,7 +18,7 @@ function AdvisorySection() {
 
     const services = [
         {
-            id: 'sell',
+            id: 'venta',
             icon: Home,
             title: 'Quiero Vender',
             description: 'Tasación gratuita y estrategia de venta personalizada',
@@ -30,7 +32,7 @@ function AdvisorySection() {
             ]
         },
         {
-            id: 'rent',
+            id: 'alquiler',
             icon: Key,
             title: 'Quiero Alquilar',
             description: 'Administración integral de tu propiedad',
@@ -44,7 +46,7 @@ function AdvisorySection() {
             ]
         },
         {
-            id: 'invest',
+            id: 'inversion',
             icon: TrendingUp,
             title: 'Quiero Invertir',
             description: 'Asesoramiento para inversiones inmobiliarias',
@@ -59,7 +61,7 @@ function AdvisorySection() {
         }
     ];
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         if (!formData.name || !formData.email || !formData.phone) {
             toast({
                 title: "Campos incompletos",
@@ -69,13 +71,30 @@ function AdvisorySection() {
             return;
         }
 
-        toast({
-            title: "¡Solicitud enviada!",
-            description: "Nos pondremos en contacto contigo en las próximas 24 horas.",
-        });
+        try {
+                        
+            await contactAPI.create({
+                name: formData.name,
+                email: formData.email,
+                phone: formData.phone,
+                message: formData.message,
+                serviceType: selectedService,
+            });
 
-        setFormData({ name: '', email: '', phone: '', message: '' });
-        setSelectedService(null);
+            toast({
+                title: "¡Solicitud enviada!",
+                description: "Nos pondremos en contacto contigo en las próximas 24 horas.",
+            });
+
+            setFormData({ name: '', email: '', phone: '', message: '' });
+            setSelectedService(null);
+        } catch (error) {
+            toast({
+                title: "Error",
+                description: "No se pudo enviar la solicitud. Intenta nuevamente.",
+                variant: "destructive",
+            });
+        }
     };
 
     const handleInputChange = (e) => {
@@ -143,8 +162,8 @@ function AdvisorySection() {
 
                                 <Button
                                     className={`w-full mt-6 ${isSelected
-                                            ? 'bg-green-700 hover:bg-green-800 text-white'
-                                            : 'bg-gray-800 hover:bg-gray-900 text-white'
+                                        ? 'bg-green-700 hover:bg-green-800 text-white'
+                                        : 'bg-gray-800 hover:bg-gray-900 text-white'
                                         } transition-colors`}
                                     onClick={(e) => {
                                         e.stopPropagation();

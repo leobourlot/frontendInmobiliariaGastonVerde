@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -7,6 +6,16 @@ import { Button } from '@/components/ui/button';
 
 function PropertyCard({ property, index }) {
   const navigate = useNavigate();
+
+  // Obtener la primera imagen de media o usar placeholder
+  const getImageUrl = () => {
+    
+    if (property.media && property.media.length > 0) {
+      return `http://localhost:3000${property.media[0].url}`;
+    }
+    // Imagen placeholder si no hay media
+    // return 'https://via.placeholder.com/400x300?text=Sin+Imagen';
+  };
 
   return (
     <motion.div
@@ -19,18 +28,24 @@ function PropertyCard({ property, index }) {
     >
       <div className="relative">
         <img
-          src={property.images[0]}
+          src={getImageUrl()}
           alt={property.title}
           className="w-full h-64 object-cover"
+          onError={(e) => {
+            e.target.src = 'https://via.placeholder.com/400x300?text=Error+al+cargar';
+          }}
         />
-        <div className="absolute top-4 right-4">
-          <span className={`px-4 py-2 rounded-full text-sm font-semibold shadow-lg ${
-            property.transactionType === 'sale' 
-              ? 'bg-green-500 text-white' 
-              : 'bg-green-700 text-white'
-          }`}>
-            {property.transactionType === 'sale' ? 'Venta' : 'Alquiler'}
-          </span>
+        <div className="absolute top-4 right-4 flex gap-2">
+          {property.transactionType.includes('sale') && (
+            <span className="px-4 py-2 rounded-full text-sm font-semibold shadow-lg bg-green-500 text-white">
+              Venta
+            </span>
+          )}
+          {property.transactionType.includes('rent') && (
+            <span className="px-4 py-2 rounded-full text-sm font-semibold shadow-lg bg-green-700 text-white">
+              Alquiler
+            </span>
+          )}
         </div>
       </div>
 
@@ -38,7 +53,7 @@ function PropertyCard({ property, index }) {
         <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-1">
           {property.title}
         </h3>
-        
+
         <div className="flex items-center text-gray-600 mb-4">
           <MapPin className="h-4 w-4 mr-2 text-green-700" />
           <span className="text-sm">{property.location}</span>
@@ -62,13 +77,20 @@ function PropertyCard({ property, index }) {
         </div>
 
         <div className="flex items-center justify-between">
-          <div>
-            <p className="text-2xl font-bold text-green-700">
-              {property.transactionType === 'sale' ? 'USD ' : '$ ' }{property.price.toLocaleString()}
-              {property.transactionType === 'rent' && <span className="text-sm text-gray-600"> /mes</span>}
-            </p>
+          <div className="flex flex-col gap-2">
+            {property.transactionType.includes('sale') && property.salePrice && (
+              <p className="text-2xl font-bold text-green-700">
+                USD {parseFloat(property.salePrice).toLocaleString()}
+              </p>
+            )}
+            {property.transactionType.includes('rent') && property.rentPrice && (
+              <p className="text-xl font-bold text-green-700">
+                $ {parseFloat(property.rentPrice).toLocaleString()}
+                <span className="text-sm text-gray-600"> /mes</span>
+              </p>
+            )}
           </div>
-          <Button 
+          <Button
             className="bg-green-700 hover:bg-green-800 text-white transition-colors"
             onClick={(e) => {
               e.stopPropagation();

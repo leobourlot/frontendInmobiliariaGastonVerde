@@ -1,28 +1,80 @@
-
 import React from 'react';
-import { Helmet } from 'react-helmet';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import HomePage from '@/pages/HomePage';
-import PropertyDetailPage from '@/pages/PropertyDetailPage';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/admin/ProtectedRoute';
+
+// Páginas públicas
+import HomePage from './pages/HomePage';
+import PropertyDetailPage from './pages/PropertyDetailPage';
+
+// Páginas admin
+import LoginPage from './pages/admin/LoginPage';
+import RegisterPage from './pages/admin/RegisterPage';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import PropertyForm from './pages/admin/PropertyForm';
+import ContactsList from './pages/admin/ContactsList';
 import { Toaster } from '@/components/ui/toaster';
-import WhatsAppButton from '@/components/WhatsAppButton';
+
 
 function App() {
   return (
-    <Router>
-      <Helmet>
-        <title>Gaston Verde - Negocios Inmobiliarios - Inmobiliaria en Concordia, Entre Ríos</title>
-        <meta name="description" content="Encuentra tu propiedad ideal en Concordia, Entre Ríos. Casas, departamentos, terrenos y galpones en venta y alquiler." />
-      </Helmet>
-      <div className="min-h-screen bg-neutral-200">
+    <AuthProvider>
+      <Router>
         <Routes>
+          {/* ============================================ */}
+          {/* RUTAS PÚBLICAS - SIN AUTENTICACIÓN */}
+          {/* ============================================ */}
           <Route path="/" element={<HomePage />} />
           <Route path="/propiedad/:id" element={<PropertyDetailPage />} />
+
+          {/* ============================================ */}
+          {/* RUTAS DE AUTENTICACIÓN */}
+          {/* ============================================ */}
+          <Route path="/admin/login" element={<LoginPage />} />
+          <Route path="/admin/register" element={<RegisterPage />} />
+
+          {/* ============================================ */}
+          {/* RUTAS PROTEGIDAS - SOLO ADMIN */}
+          {/* ============================================ */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/properties/new"
+            element={
+              <ProtectedRoute>
+                <PropertyForm />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/properties/edit/:id"
+            element={
+              <ProtectedRoute>
+                <PropertyForm />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/contacts"
+            element={
+              <ProtectedRoute>
+                <ContactsList />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
-        <WhatsAppButton />
         <Toaster />
-      </div>
-    </Router>
+      </Router>
+    </AuthProvider>
   );
 }
 
