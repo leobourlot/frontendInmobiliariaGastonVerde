@@ -49,7 +49,7 @@ function Header() {
             </div>
             <div className="flex items-center space-x-2 text-gray-700">
               <Mail className="h-5 w-5 text-green-700" />
-              <span className="font-medium text-nowrap">info@gastonverde.com</span>
+              <span className="font-medium text-nowrap">gastonverdeinmobiliaria@gmail.com</span>
             </div>
 
             {isAuthenticated ? (

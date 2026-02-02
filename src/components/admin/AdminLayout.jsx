@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { LogOut, Home, PlusCircle, Menu, X } from 'lucide-react';
+import { LogOut, Home, PlusCircle, Menu, X, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '../../context/AuthContext';
 import logo from '/logo.svg';
@@ -19,6 +19,7 @@ function AdminLayout({ children }) {
     const menuItems = [
         { path: '/admin', icon: Home, label: 'Dashboard' },
         { path: '/admin/properties/new', icon: PlusCircle, label: 'Nueva Propiedad' },
+        { path: '/admin/register', icon: UserPlus, label: 'Registrar Usuario' },
     ];
 
     return (
@@ -99,8 +100,8 @@ function AdminLayout({ children }) {
                                     to={item.path}
                                     onClick={() => setSidebarOpen(false)}
                                     className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${isActive
-                                            ? 'bg-green-700 text-white'
-                                            : 'text-gray-700 hover:bg-gray-100'
+                                        ? 'bg-green-700 text-white'
+                                        : 'text-gray-700 hover:bg-gray-100'
                                         }`}
                                 >
                                     <Icon className="h-5 w-5" />
@@ -109,14 +110,16 @@ function AdminLayout({ children }) {
                             );
                         })}
 
-                        <Link
-                            to="/"
-                            onClick={() => setSidebarOpen(false)}
-                            className="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
-                        >
-                            <Home className="h-5 w-5" />
-                            <span className="font-medium">Ver Sitio Web</span>
-                        </Link>
+                        <div className="pt-2 border-t border-gray-200">
+                            <Link
+                                to="/"
+                                onClick={() => setSidebarOpen(false)}
+                                className="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+                            >
+                                <Home className="h-5 w-5" />
+                                <span className="font-medium">Ver Sitio Web</span>
+                            </Link>
+                        </div>
                     </nav>
                 </aside>
 

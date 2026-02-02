@@ -42,7 +42,7 @@ function Footer() {
               </div>
               <div className="flex items-center space-x-3 text-gray-400">
                 <Mail className="h-5 w-5 text-green-700" />
-                <span>info@gastonverde.com</span>
+                <span>gastonverdeinmobiliaria@gmail.com</span>
               </div>
               <div className="flex items-center space-x-3 text-gray-400">
                 <MapPin className="h-5 w-5 text-green-700" />

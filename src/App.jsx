@@ -30,12 +30,19 @@ function App() {
           {/* ============================================ */}
           {/* RUTAS DE AUTENTICACIÓN */}
           {/* ============================================ */}
-          <Route path="/admin/login" element={<LoginPage />} />
-          <Route path="/admin/register" element={<RegisterPage />} />
+          <Route path="/admin/login" element={<LoginPage />} />          
 
           {/* ============================================ */}
           {/* RUTAS PROTEGIDAS - SOLO ADMIN */}
           {/* ============================================ */}
+          <Route
+            path="/admin/register"
+            element={
+              <ProtectedRoute>
+                <RegisterPage />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/admin"
             element={

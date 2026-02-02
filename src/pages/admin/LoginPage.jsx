@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LogIn, User, Lock } from 'lucide-react';
+import { LogIn, User, Lock, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '@/components/ui/use-toast';
@@ -103,16 +103,16 @@ function LoginPage() {
                     </Button>
                 </form>
 
-                <div className="mt-6 text-center">
-                    <p className="text-gray-600">
-                        ¿No tienes cuenta?{' '}
-                        <Link
-                            to="/admin/register"
-                            className="text-green-700 hover:text-green-800 font-semibold"
-                        >
-                            Regístrate aquí
-                        </Link>
-                    </p>
+                {/* Botón para volver al inicio - Dentro de la tarjeta */}
+                <div className="mt-6 text-center border-t pt-4">
+                    <Button
+                        variant="ghost"
+                        onClick={() => navigate('/')}
+                        className="text-gray-800 hover:text-gray-900 hover:bg-gray-100"
+                    >
+                        <ArrowLeft className="mr-2 h-4 w-4" />
+                        Volver al sitio web
+                    </Button>
                 </div>
             </motion.div>
         </div>
