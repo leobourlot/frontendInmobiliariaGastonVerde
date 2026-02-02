@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.gastonverdeinmobiliaria\.com\.ar [NC]
+RewriteRule ^(.*)$ http://gastonverdeinmobiliaria.com.ar/$1 [L,R=301]
