@@ -464,10 +464,13 @@ function PropertyForm() {
                                     Imágenes Actuales
                                 </label>
                                 <div className="grid grid-cols-4 gap-4">
-                                    {existingMedia.map((media) => (
+                                    {existingMedia.map((media) => {
+                                        const apiUrl = import.meta.env.VITE_API_URL;
+                                        const baseImageUrl = apiUrl.replace('/api', '');
+                                        return (
                                         <div key={media.id} className="relative group">
                                             <img
-                                                src={`http://localhost:3000${media.url}`}
+                                                src={`${baseImageUrl}${media.url}`}
                                                 alt="Media"
                                                 className="w-full h-24 object-cover rounded-lg"
                                             />
@@ -479,7 +482,8 @@ function PropertyForm() {
                                                 <X className="h-4 w-4" />
                                             </button>
                                         </div>
-                                    ))}
+                                    );
+                                    })}
                                 </div>
                             </div>
                         )}

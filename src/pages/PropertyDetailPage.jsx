@@ -41,9 +41,11 @@ function PropertyDetailPage() {
   };
 
   const getMediaUrl = (url) => {
+    const apiUrl = import.meta.env.VITE_API_URL;
+    const baseImageUrl = apiUrl.replace('/api', '');
     if (!url) return 'https://via.placeholder.com/800x600?text=Sin+Imagen';
     if (url.startsWith('http')) return url;
-    return `http://localhost:3000${url}`;
+    return `${baseImageUrl}${url}`;
   };
 
   const handleContact = (method) => {

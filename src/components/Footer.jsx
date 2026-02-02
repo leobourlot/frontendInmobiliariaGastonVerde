@@ -2,6 +2,8 @@
 import React from 'react';
 import { Building2, Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 import logo from '/logo.svg'
+import bourder from '/logoBourder.svg'
+
 
 function Footer() {
   return (
@@ -22,15 +24,12 @@ function Footer() {
               Más de 15 años ayudando a encontrar el hogar perfecto.
             </p> */}
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-green-700 transition-colors">
+              <a href="https://www.facebook.com/verde.gaston/?ref=_xav_ig_profile_page_web#" className="text-gray-400 hover:text-green-700 transition-colors">
                 <Facebook className="h-6 w-6" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-green-700 transition-colors">
+              <a href="https://www.instagram.com/verde.gaston/" className="text-gray-400 hover:text-green-700 transition-colors">
                 <Instagram className="h-6 w-6" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-green-700 transition-colors">
-                <Linkedin className="h-6 w-6" />
-              </a>
+              </a>              
             </div>
           </div>
 
@@ -64,6 +63,9 @@ function Footer() {
 
         <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
           <p>&copy; 2025 Gaston Verde - Negocios Inmobiliarios. Todos los derechos reservados.</p>
+          <p className="text-gray-400 text-l">
+            Diseñado por <img src={bourder} alt='Logo Bourder Web' className='w-6 h-6 inline rounded-md' /> <a href='https://bourderweb.com.ar/'> Bourder Web</a>
+          </p>
         </div>
       </div>
     </footer>

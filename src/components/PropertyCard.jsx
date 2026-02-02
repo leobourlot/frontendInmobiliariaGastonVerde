@@ -7,14 +7,17 @@ import { Button } from '@/components/ui/button';
 function PropertyCard({ property, index }) {
   const navigate = useNavigate();
 
+  // Obtener la URL base quitando /api para las imágenes
+  const apiUrl = import.meta.env.VITE_API_URL;
+  const baseImageUrl = apiUrl.replace('/api', '');
+
   // Obtener la primera imagen de media o usar placeholder
   const getImageUrl = () => {
-    
     if (property.media && property.media.length > 0) {
-      return `http://localhost:3000${property.media[0].url}`;
+      return `${baseImageUrl}${property.media[0].url}`;
     }
     // Imagen placeholder si no hay media
-    // return 'https://via.placeholder.com/400x300?text=Sin+Imagen';
+    return 'https://via.placeholder.com/400x300?text=Sin+Imagen';
   };
 
   return (
