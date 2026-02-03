@@ -6,17 +6,22 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [user, setUser] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        // Solo verificar si hay token y usuario guardado
+        // Verificar si hay token y usuario guardado al montar
         const authenticated = authService.isAuthenticated();
         const savedUser = authService.getUser();
 
         if (authenticated && savedUser) {
             setIsAuthenticated(true);
             setUser(savedUser);
+        } else {
+            setIsAuthenticated(false);
+            setUser(null);
         }
         
+        setIsLoading(false);
     }, []);
 
     const login = async (username, password) => {
@@ -44,7 +49,7 @@ export function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated, user, login, register, logout }}>
+        <AuthContext.Provider value={{ isAuthenticated, user, login, register, logout, isLoading }}>
             {children}
         </AuthContext.Provider>
     );

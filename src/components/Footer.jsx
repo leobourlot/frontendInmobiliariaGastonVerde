@@ -62,7 +62,7 @@ function Footer() {
         </div>
 
         <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
-          <p>&copy; 2025 Gaston Verde - Negocios Inmobiliarios. Todos los derechos reservados.</p>
+          <p>&copy; 2026 Gaston Verde - Negocios Inmobiliarios. Todos los derechos reservados.</p>
           <p className="text-gray-400 text-l">
             Diseñado por <img src={bourder} alt='Logo Bourder Web' className='w-6 h-6 inline rounded-md' /> <a href='https://bourderweb.com.ar/'> Bourder Web</a>
           </p>

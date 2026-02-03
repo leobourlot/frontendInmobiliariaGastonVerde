@@ -22,27 +22,12 @@ axiosInstance.interceptors.request.use(
     }
 );
 
-// Interceptor para manejar errores 401 (CORREGIDO)
+// Interceptor para manejar errores 401
 axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
-        // Solo redirigir a login si:
-        // 1. Es un error 401
-        // 2. NO estamos ya en la página de login
-        // 3. NO es una petición a /auth/login o /auth/register
-        // 4. NO es una petición a /contacts (que puede fallar por permisos)
-        if (
-            error.response?.status === 401 &&
-            !window.location.pathname.includes('/admin/login') &&
-            !window.location.pathname.includes('/admin/register') &&
-            !error.config?.url?.includes('/auth/login') &&
-            !error.config?.url?.includes('/auth/register') 
-            // !error.config?.url?.includes('/contacts')
-        ) {
-            localStorage.removeItem('adminToken');
-            localStorage.removeItem('adminUser');
-            window.location.href = '/admin/login';
-        }
+        // No hacer nada automáticamente, dejar que el error se propague
+        // El componente que hace la petición se encargará del error
         return Promise.reject(error);
     }
 );
