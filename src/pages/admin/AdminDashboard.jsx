@@ -17,6 +17,10 @@ function AdminDashboard() {
     const navigate = useNavigate();
     const { toast } = useToast();
 
+    // Obtener la URL base quitando /api para las imágenes
+    const apiUrl = import.meta.env.VITE_API_URL;
+    const baseImageUrl = apiUrl.replace('/api', '');
+
     useEffect(() => {
         loadData();
     }, []);
@@ -165,7 +169,7 @@ function AdminDashboard() {
                                             <div className="flex items-center">
                                                 {property.media?.[0] && (
                                                     <img
-                                                        src={`http://localhost:3000${property.media[0].url}`}
+                                                        src={`${baseImageUrl}${property.media[0].url}`}
                                                         alt={property.title}
                                                         className="h-12 w-12 rounded object-cover mr-3"
                                                     />
@@ -226,7 +230,7 @@ function AdminDashboard() {
                                 <div className="flex gap-3">
                                     {property.media?.[0] && (
                                         <img
-                                            src={`http://localhost:3000${property.media[0].url}`}
+                                            src={`${baseImageUrl}${property.media[0].url}`}
                                             alt={property.title}
                                             className="h-20 w-20 rounded object-cover flex-shrink-0"
                                         />

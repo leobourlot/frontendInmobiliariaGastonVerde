@@ -46,7 +46,7 @@ function Footer() {
               </div>
               <div className="flex items-center space-x-3 text-gray-400">
                 <MapPin className="h-5 w-5 text-green-700" />
-                <span>Las Heras y Pellegrini, Concordia, Entre Ríos</span>
+                <span>Las Heras Nº 106, Concordia, Entre Ríos</span>
               </div>
             </div>
           </div>
