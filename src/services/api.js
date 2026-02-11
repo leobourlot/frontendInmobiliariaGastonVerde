@@ -10,6 +10,15 @@ export const propertyAPI = {
             throw new Error(error.response?.data?.message || 'Error al obtener propiedades');
         }
     },
+    
+    getAllInactives: async (filters = {}) => {
+        try {
+            const response = await axios.get('/properties/inactives', { params: filters });
+            return response.data;
+        } catch (error) {
+            throw new Error(error.response?.data?.message || 'Error al obtener propiedades');
+        }
+    },
 
     // Obtener una propiedad
     getOne: async (id) => {

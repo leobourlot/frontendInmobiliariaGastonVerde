@@ -7,6 +7,7 @@ import AboutSection from '@/components/AboutSection';
 import PropertySearch from '@/components/PropertySearch';
 import Footer from '@/components/Footer';
 import AdvisorySection from '@/components/AdvisorySection';
+import WhatsAppButton from '../components/WhatsAppButton';
 
 
 function HomePage() {
@@ -27,6 +28,7 @@ function HomePage() {
         <AboutSection />
         <PropertySearch filters={searchFilters} />
         <AdvisorySection />
+        <WhatsAppButton />
 
         <Footer />
       </div>

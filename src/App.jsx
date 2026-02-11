@@ -14,6 +14,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import PropertyForm from './pages/admin/PropertyForm';
 import ContactsList from './pages/admin/ContactsList';
 import { Toaster } from '@/components/ui/toaster';
+import InactiveProperties from './pages/admin/InactiveProperties';
 
 
 function App() {
@@ -30,7 +31,7 @@ function App() {
           {/* ============================================ */}
           {/* RUTAS DE AUTENTICACIÓN */}
           {/* ============================================ */}
-          <Route path="/admin/login" element={<LoginPage />} />          
+          <Route path="/admin/login" element={<LoginPage />} />
 
           {/* ============================================ */}
           {/* RUTAS PROTEGIDAS - SOLO ADMIN */}
@@ -75,6 +76,15 @@ function App() {
             element={
               <ProtectedRoute>
                 <ContactsList />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/properties/inactive"
+            element={
+              <ProtectedRoute>
+                <InactiveProperties />
               </ProtectedRoute>
             }
           />

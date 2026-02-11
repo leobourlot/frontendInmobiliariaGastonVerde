@@ -15,7 +15,8 @@ function PropertyFilters({ filters, onFilterChange }) {
     { value: 'Departamento', label: 'Departamentos' },
     { value: 'Casa', label: 'Casas' },
     { value: 'Terreno', label: 'Terrenos' },
-    { value: 'Galpón', label: 'Galpones' }
+    { value: 'Galpón', label: 'Galpones' },
+    { value: 'Local', label: 'Locales' }
   ];
 
   return (

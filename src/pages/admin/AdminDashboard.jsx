@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Home, TrendingUp, Eye, Edit, Trash2 } from 'lucide-react';
+import { Home, TrendingUp, Eye, Edit, Trash2, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import AdminLayout from '../../components/admin/AdminLayout';
@@ -12,6 +12,7 @@ function AdminDashboard() {
     const [stats, setStats] = useState({
         totalProperties: 0,
         activeProperties: 0,
+        inactiveProperties: 0,
     });
     const [isLoading, setIsLoading] = useState(true);
     const navigate = useNavigate();
@@ -33,6 +34,7 @@ function AdminDashboard() {
             setStats({
                 totalProperties: propertiesData.length,
                 activeProperties: propertiesData.filter(p => p.isActive).length,
+                inactiveProperties: propertiesData.filter(p => !p.isActive).length,
             });
         } catch (error) {
             toast({
@@ -77,6 +79,14 @@ function AdminDashboard() {
             value: stats.activeProperties,
             color: 'green',
         },
+        {
+            icon: EyeOff,
+            label: 'Propiedades Inactivas',
+            value: stats.inactiveProperties,
+            color: 'gray',
+            clickable: true,
+            path: '/admin/properties/inactive'
+        },
     ];
 
     if (isLoading) {
@@ -104,12 +114,12 @@ function AdminDashboard() {
                         onClick={() => navigate('/admin/properties/new')}
                         className="bg-green-700 hover:bg-green-800 w-full sm:w-auto"
                     >
-                        <span className="text-sm md:text-base">Nueva Propiedad</span>
+                        <span className="text-sm md:text-base text-white">Nueva Propiedad</span>
                     </Button>
                 </div>
 
                 {/* Stats Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                     {statCards.map((stat, index) => {
                         const Icon = stat.icon;
                         return (
@@ -118,12 +128,17 @@ function AdminDashboard() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.3, delay: index * 0.1 }}
-                                className="bg-white rounded-xl shadow-lg p-4 md:p-6"
+                                onClick={() => stat.clickable && navigate(stat.path)}
+                                className={`bg-white rounded-xl shadow-lg p-4 md:p-6 ${stat.clickable ? 'cursor-pointer hover:shadow-xl transition-shadow' : ''
+                                    }`}
                             >
                                 <div className="flex items-center justify-between">
                                     <div>
                                         <p className="text-xs md:text-sm text-gray-600 mb-1">{stat.label}</p>
                                         <p className="text-xl md:text-2xl font-bold text-gray-900">{stat.value}</p>
+                                        {stat.clickable && stat.value > 0 && (
+                                            <p className="text-xs text-green-600 mt-1">Ver detalles →</p>
+                                        )}
                                     </div>
                                     <div className={`p-2 md:p-3 bg-${stat.color}-100 rounded-lg`}>
                                         <Icon className={`h-5 w-5 md:h-6 md:w-6 text-${stat.color}-600`} />

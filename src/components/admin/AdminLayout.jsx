@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { LogOut, Home, PlusCircle, Menu, X, UserPlus } from 'lucide-react';
+import { LogOut, Home, PlusCircle, Menu, X, UserPlus, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '../../context/AuthContext';
 import logo from '/logo.svg';
@@ -19,6 +19,7 @@ function AdminLayout({ children }) {
     const menuItems = [
         { path: '/admin', icon: Home, label: 'Dashboard' },
         { path: '/admin/properties/new', icon: PlusCircle, label: 'Nueva Propiedad' },
+        { path: '/admin/properties/inactive', icon: EyeOff, label: 'Propiedades Inactivas' },
         { path: '/admin/register', icon: UserPlus, label: 'Registrar Usuario' },
     ];
 
